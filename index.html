@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redub · move your playlists anywhere</title>
+<meta name="description" content="Move playlists between Spotify, Apple Music, YouTube Music, playlist links and plain files. No track caps, no paywall, runs in your browser.">
+<meta name="theme-color" content="#2430e0">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="canonical" href="https://xan.gripe/redub/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xan.gripe/redub/">
+<meta property="og:title" content="Redub · move your playlists anywhere">
+<meta property="og:description" content="Spotify, Apple Music, YouTube Music, playlist links and files, in any direction. No caps, no paywall, runs in your browser.">
+<meta name="twitter:card" content="summary">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="tapeFill" gradientUnits="userSpaceOnUse" cx="60" cy="60" r="2.6" spreadMethod="repeat">
+      <stop offset="0" stop-color="#0c1257"/>
+      <stop offset="0.55" stop-color="#141c74"/>
+      <stop offset="1" stop-color="#0c1257"/>
+    </radialGradient>
+  </defs>
+</svg>
+<header class="top">
+  <a class="mark" href="./" aria-label="Redub home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="9" cy="16" r="7.5"/><circle cx="23" cy="16" r="7.5"/><circle class="mark-hub" cx="9" cy="16" r="2.4"/><circle class="mark-hub" cx="23" cy="16" r="2.4"/><path d="M9 23.5h14"/></svg>
+    Redub
+  </a>
+  <button class="btn-top" type="button" data-act="keys">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M17 6l3 3M14.5 8.5l2.5 2.5"/></svg>
+    <span>Keys &amp; connections</span>
+    <span class="dots" id="dots" aria-hidden="true"></span>
+  </button>
+</header>
+
+<main>
+  <section class="intro">
+    <h1><span class="line">Move every playlist.</span> <span class="line">Keep <span class="swash">every<svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M6 20 C 70 9, 170 6, 294 14"/></svg></span> song.</span></h1>
+    <div class="intro-side">
+    <p class="lede">Spotify, Apple Music, YouTube Music, any playlist link and plain track files, in any direction. No track caps and no paywall: it runs in this tab, on your own keys.</p>
+    <ul class="works" aria-label="Works with">
+      <li class="w-spotify"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="currentColor"/><path d="M6.6 9.4c3.7-1.1 7.8-.8 10.8 1M7.3 12.6c3-.8 6.3-.5 9 1M7.9 15.7c2.4-.6 4.9-.4 6.9.8" fill="none" stroke="var(--ground)" stroke-width="1.7" stroke-linecap="round"/></svg>Spotify</li>
+      <li class="w-apple"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="currentColor"/><path d="M15.6 6.2v8.6a2.3 2.3 0 1 1-1.4-2.1V8.6l-4.6 1.1v6.6a2.3 2.3 0 1 1-1.4-2.1V8.4z" fill="var(--ground)"/></svg>Apple Music</li>
+      <li class="w-youtube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="4.8" width="21" height="14.4" rx="4.6" fill="currentColor"/><path d="M10 8.9v6.2l5.4-3.1z" fill="var(--ground)"/></svg>YouTube Music</li>
+      <li class="w-deezer"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="2" y="15" width="4" height="4.5" rx="1"/><rect x="7.3" y="11" width="4" height="8.5" rx="1"/><rect x="12.6" y="7" width="4" height="12.5" rx="1"/><rect x="17.9" y="3.5" width="4" height="16" rx="1"/></g></svg>Deezer</li>
+      <li class="w-files"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>CSV, M3U &amp; more</li>
+    </ul>
+    </div>
+  </section>
+
+  <section class="deck" id="deck" aria-label="Transfer deck">
+    <div class="transport">
+      <div class="port">
+        <svg class="reel" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="reel-rim" cx="60" cy="60" r="57"/>
+          <path class="reel-shine" d="M22 38 A 46 46 0 0 1 46 16"/>
+          <circle class="reel-pack" id="packFrom" cx="60" cy="60" r="50"/>
+          <g class="reel-hub">
+            <circle class="hub" cx="60" cy="60" r="17"/>
+            <circle class="hole" cx="60" cy="50" r="3.6"/>
+            <circle class="hole" cx="68.7" cy="65" r="3.6"/>
+            <circle class="hole" cx="51.3" cy="65" r="3.6"/>
+            <circle class="pin" cx="60" cy="60" r="2.4"/>
+          </g>
+        </svg>
+        <div class="port-text"><span class="port-role">From</span><strong id="fromName">Choose a source</strong></div>
+      </div>
+      <div class="head">
+        <span class="tape" aria-hidden="true"></span>
+        <div class="head-box"><span class="lamp" aria-hidden="true"></span><span id="headText">Ready</span></div>
+        <span class="tape" aria-hidden="true"></span>
+      </div>
+      <div class="port port-to">
+        <svg class="reel" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="reel-rim" cx="60" cy="60" r="57"/>
+          <path class="reel-shine" d="M22 38 A 46 46 0 0 1 46 16"/>
+          <circle class="reel-pack" id="packTo" cx="60" cy="60" r="21"/>
+          <g class="reel-hub">
+            <circle class="hub" cx="60" cy="60" r="17"/>
+            <circle class="hole" cx="60" cy="50" r="3.6"/>
+            <circle class="hole" cx="68.7" cy="65" r="3.6"/>
+            <circle class="hole" cx="51.3" cy="65" r="3.6"/>
+            <circle class="pin" cx="60" cy="60" r="2.4"/>
+          </g>
+        </svg>
+        <div class="port-text"><span class="port-role">To</span><strong id="toName">Choose a destination</strong></div>
+      </div>
+    </div>
+
+    <ol class="steps" id="steps">
+      <li data-step="source"><span class="step-n">1</span>Source</li>
+      <li data-step="playlists"><span class="step-n">2</span>Playlists</li>
+      <li data-step="dest"><span class="step-n">3</span>Destination</li>
+      <li data-step="run"><span class="step-n">4</span>Transfer</li>
+    </ol>
+
+    <div class="bay" id="bay" aria-live="polite"></div>
+  </section>
+
+  <section class="notes" aria-labelledby="notesTitle">
+    <h2 id="notesTitle">How Redub stays uncapped</h2>
+    <div class="notes-cols">
+      <div>
+        <span class="note-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M17 6l3 3M14.5 8.5l2.5 2.5"/></svg></span>
+        <h3>You bring the keys</h3>
+        <p>Redub talks to Spotify, Apple and Google with credentials you create yourself. Spotify's and Google's are free and take about three minutes. Because the quota is yours alone, there's no shared limit to ration and no middleman counting your songs.</p>
+        <button class="link" type="button" data-act="keys">Set up your keys</button>
+      </div>
+      <div>
+        <span class="note-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18M6.5 6.8h.01M9 6.8h.01"/><rect x="9" y="12.5" width="6" height="4.5" rx="1"/><path d="M10.2 12.5v-1a1.8 1.8 0 0 1 3.6 0v1"/></svg></span>
+        <h3>Everything stays in this tab</h3>
+        <p>There's no Redub server and no Redub account. Sign-in tokens and transfer progress live in this browser's storage, and you can disconnect a service whenever you like. Deezer links and track files need no sign-in at all.</p>
+      </div>
+      <div>
+        <span class="note-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5M4 20h16"/></svg></span>
+        <h3>One ceiling we can't lift</h3>
+        <p>Google gives each project 10,000 YouTube API units a day, and each song costs about 150 of them, so YouTube takes roughly 65 songs a day. Redub saves your place and picks up where it stopped. Spotify, Apple Music, Deezer and file transfers have no such limit.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Redub is a free tool by <a href="https://xan.gripe/k3/">k3</a>. Also try <a href="https://xan.gripe/transmute/">Transmute</a> and <a href="https://xan.gripe/bg-remover/">Peel</a>, which run in your browser too.</p>
+  <p>Redub isn't affiliated with Spotify, Apple, Google or Deezer. Their names and marks belong to them.</p>
+</footer>
+
+<dialog class="sheet" id="keysSheet" aria-labelledby="keysTitle">
+  <form method="dialog" class="sheet-in" id="keysForm">
+    <div class="sheet-top">
+      <h2 id="keysTitle">Keys &amp; connections</h2>
+      <button class="icon-btn" value="close" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+
+    <section class="key-block">
+      <h3>Spotify</h3>
+      <ol class="how">
+        <li>Open the <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">Spotify developer dashboard</a> and create an app.</li>
+        <li>Under Redirect URIs, add <button type="button" class="copy" data-act="copy" data-copy="redirect"><code id="redirectUri"></code><span>Copy</span></button></li>
+        <li>Tick <em>Web API</em>, save, then copy the Client ID below.</li>
+        <li>While the app is in development mode, add every Spotify account you'll use under <em>User Management</em>.</li>
+      </ol>
+      <label class="field"><span>Spotify Client ID</span><input id="spKey" autocomplete="off" spellcheck="false" placeholder="32 characters, like 4f1c9e…"></label>
+      <div class="conn-row" id="spConn"></div>
+    </section>
+
+    <section class="key-block">
+      <h3>Apple Music</h3>
+      <ol class="how">
+        <li>Apple only issues API access through the paid <a href="https://developer.apple.com/programs/" target="_blank" rel="noopener">Apple Developer Program</a>. In your account, create a Media ID with MusicKit and a private key for it.</li>
+        <li>Sign a developer token (an ES256 JWT, valid up to six months) with that key and paste it below.</li>
+        <li>No developer account? In the Music app choose File › Library › Export Playlist, then import that file with <em>Track file</em>. It moves to any destination here.</li>
+      </ol>
+      <label class="field"><span>Apple Music developer token</span><textarea id="amKey" rows="3" autocomplete="off" spellcheck="false" placeholder="eyJhbGciOiJFUzI1NiIs…"></textarea></label>
+      <div class="conn-row" id="amConn"></div>
+    </section>
+
+    <section class="key-block">
+      <h3>YouTube Music</h3>
+      <ol class="how">
+        <li>In the <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud console</a>, create a project and enable <em>YouTube Data API v3</em>.</li>
+        <li>Set up the OAuth consent screen as External and add yourself as a test user.</li>
+        <li>Create an OAuth client ID of type <em>Web application</em> with this authorized JavaScript origin: <button type="button" class="copy" data-act="copy" data-copy="origin"><code id="originUri"></code><span>Copy</span></button></li>
+        <li>Paste the Client ID below.</li>
+      </ol>
+      <label class="field"><span>Google Client ID</span><input id="gKey" autocomplete="off" spellcheck="false" placeholder="ends in .apps.googleusercontent.com"></label>
+      <div class="conn-row" id="ytConn"></div>
+    </section>
+
+    <div class="sheet-foot">
+      <button class="btn" value="save" id="saveKeys">Save keys</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="config.js"></script>
+<script src="app.js" type="module"></script>
+</body>
+</html>
